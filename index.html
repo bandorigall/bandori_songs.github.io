@@ -425,6 +425,8 @@ function linkBtn(url, title) {
 function renderBand(rows) {
     const table = document.createElement("table");
     const tbody = document.createElement("tbody");
+    const rank = r => { const t = r["곡유형"] || ""; return t.includes("오리지널") ? 0 : t.includes("타이업") ? 1 : 2; };
+    rows = rows.map((r, i) => [r, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
     for (const row of rows) {
         const titleJp = (row["제목(원어)"] || "").trim();
         const titleKr = (row["제목(한국어)"] || "").trim();
